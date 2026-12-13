@@ -1,0 +1,17 @@
+# Aikido repository scanning configuration.
+# Docs: https://help.aikido.dev/code-scanning/scanning-practices/ignore-via-code-with-aikido-files
+#
+# Path matching is simple string inclusion, not globs or regex.
+
+exclude:
+  paths:
+    # Published trust bundles. This repository exists to serve them at
+    # https://tresorhq.github.io/trust-bundles/<workload>.json. They are
+    # EdDSA-*signed* (not encrypted) JWS artifacts that verifiers must be able
+    # to fetch, so the secret scanner's JWT match is a false positive. They are
+    # replaced wholesale by the mirror workflow, so a per-issue ignore would not
+    # survive the next rotation.
+    - orchestrator.json
+    - orchestrator-test.json
+    - router.json
+    - router-test.json
